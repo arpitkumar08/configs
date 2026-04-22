@@ -1,0 +1,18 @@
+sudo pacman -Syu sof-firmware alsa-firmware linux-firmware
+sudo mkinitcpio -P
+sudo reboot
+
+sudo nano /etc/modprobe.d/hp-15s-fr4xxx-audio-fix.conf
+
+# Force legacy HDA driver instead of flaky SOF on Tiger Lake + ALC236
+options snd-intel-dspcfg dsp_driver=1
+
+# Disable power saving (prevents codec disappearing on reboot)
+options snd_hda_intel power_save=0 power_save_controller=0
+
+# ALC236 specific model that enables jack detection on most HP 15s
+options snd_hda_intel model=headset-mode
+# Alternative models you can try later: alc236-headset, hp-mute-led-mic, auto
+
+sudo mkinitcpio -P
+sudo reboot
